@@ -1,255 +1,115 @@
-# 🏠 Alertas Visuales para Home Assistant
+# 🏠 Casa Sordos — Blueprints de Alertas Visuales para Home Assistant
 
-## 📋 Descripción
+Plantillas (blueprints) oficiales de **[casasordo.es](https://casasordo.es)** para **Home Assistant**, pensadas para personas sordas o con pérdida auditiva y configurables al 100 % desde la interfaz visual, sin necesidad de conocimientos técnicos ni de editar código YAML.
 
-Este proyecto contiene 6 blueprints (plantillas) para Home Assistant diseñados específicamente para **personas sordas o con problemas de audición**. Cada blueprint convierte eventos del hogar en **alertas visuales mediante luces de colores** y notificaciones móviles.
-
-**Características principales:**
-- ✅ Configuración simple sin conocimientos técnicos
-- ✅ Alertas visuales claras con colores distintivos
-- ✅ Notificaciones móviles como respaldo
-- ✅ Compatible con cualquier luz inteligente de Home Assistant
+Cada evento del hogar se convierte en una **alerta visual mediante luces de colores** (con restauración automática del estado previo de tus bombillas) y un **aviso en el móvil** (normal o crítico para saltar el modo silencio / No molestar).
 
 ---
 
-## 🎨 Blueprints Incluidos
+## 📋 Los 7 blueprints incluidos
 
-### 1. 🚪 **Timbre (doorbell.yaml)**
-**Qué hace:** Cuando alguien toca el timbre, las luces parpadean en blanco cálido durante 30 segundos.
-- **Color:** Blanco cálido parpadeante (30 segundos)
-- **Notificación:** Inmediata al móvil
+Haz clic en el botón **Importar** del blueprint que quieras añadir a tu Home Assistant:
 
-### 2. 📞 **Telefonillo (intercom.yaml)**
-**Qué hace:** Cuando alguien llama al telefonillo, las luces parpadean en blanco frío durante 30 segundos.
-- **Color:** Blanco frío parpadeante (30 segundos)
-- **Notificación:** Inmediata al móvil
-- **Diferencia con timbre:** Color más frío para distinguirlos fácilmente
-
-### 3. 🚨 **Puerta Abierta (open_door.yaml)**
-**Qué hace:** Si una puerta permanece abierta más de 5 minutos, las luces parpadean en rojo.
-- **Color:** Rojo parpadeante (30 segundos)
-- **Tiempo de espera:** 5 minutos
-- **Notificación:** Inmediata al móvil
-
-### 4. 💧 **Fuga de Agua (water_leak.yaml)**
-**Qué hace:** Detecta fugas de agua y activa alertas visuales azules.
-- **Color:** Azul parpadeante (30 segundos)
-- **Notificación:** Inmediata al móvil
-- **Urgencia:** Alta - requiere atención inmediata
-
-### 5. 🍽️ **Lavavajillas (dishwasher.yaml)**
-**Qué hace:** Detecta cuándo el lavavajillas termina su ciclo y muestra luz verde.
-- **Detección inicio:** Consumo > 25W durante 30 segundos
-- **Detección fin:** Consumo < 6W durante 12 minutos
-- **Color:** Verde fijo (5 minutos)
-- **Notificación:** Al finalizar el ciclo
-- **Tiempo máximo:** 8 horas (después se cancela)
-
-### 6. 👕 **Lavadora (washing_machine.yaml)**
-**Qué hace:** Detecta cuándo la lavadora termina su ciclo y muestra luz verde.
-- **Detección inicio:** Consumo > 12W durante 20 segundos
-- **Detección fin:** Consumo < 4W durante 4 minutos
-- **Color:** Verde fijo (5 minutos)
-- **Notificación:** Al finalizar el ciclo
-- **Tiempo máximo:** 6 horas (después se cancela)
+| Aviso | Color y patrón | Dispositivo necesario | Archivo | Importar |
+|-------|----------------|-----------------------|---------|----------|
+| 🚨 **Puerta abierta** | 🔴 Rojo (`[255, 0, 0]`) — parpadeo 30 s (repetible) | Sensor de contacto / apertura (`binary_sensor`) | [`open_door.yaml`](open_door.yaml) | [![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FFranz-89%2Fcasa-sordos%2Fblob%2Fmain%2Fblueprints%2Fopen_door.yaml) |
+| 💧 **Fuga de agua** | 🔵 Azul (`[0, 80, 255]`) — parpadeo en bloques hasta secarse | Sensor de fuga de agua (p. ej. Aqara SJCGQ11LM) | [`water_leak.yaml`](water_leak.yaml) | [![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FFranz-89%2Fcasa-sordos%2Fblob%2Fmain%2Fblueprints%2Fwater_leak.yaml) |
+| 🔔 **Timbre** | 🟡 Amarillo (`[255, 190, 0]`) — parpadeo 30 s | Botón Zigbee Aqara WXKG11LM (ZHA) o entidad de timbre | [`doorbell.yaml`](doorbell.yaml) | [![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FFranz-89%2Fcasa-sordos%2Fblob%2Fmain%2Fblueprints%2Fdoorbell.yaml) |
+| 📞 **Telefonillo** | ⚪ Blanco frío (`6500 K`) — parpadeo 30 s | Sensor de vibración Aqara DJT11LM (ZHA) o `binary_sensor` | [`intercom.yaml`](intercom.yaml) | [![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FFranz-89%2Fcasa-sordos%2Fblob%2Fmain%2Fblueprints%2Fintercom.yaml) |
+| 👕 **Lavadora** | 🟢 Verde (`[0, 255, 0]`) — luz fija 5 min | Enchufe inteligente con medición en W (p. ej. NOUS A1Z) | [`washing_machine.yaml`](washing_machine.yaml) | [![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FFranz-89%2Fcasa-sordos%2Fblob%2Fmain%2Fblueprints%2Fwashing_machine.yaml) |
+| 🍽️ **Lavavajillas** | 🟢 Verde (`[0, 255, 0]`) — luz fija 5 min | Enchufe inteligente con medición en W (p. ej. NOUS A1Z) | [`dishwasher.yaml`](dishwasher.yaml) | [![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FFranz-89%2Fcasa-sordos%2Fblob%2Fmain%2Fblueprints%2Fdishwasher.yaml) |
+| 👶 **Bebé (movimiento en la cuna)** | 🟣 Violeta (`[150, 0, 255]`) — parpadeo 30 s día / 60 s noche | Sensor de movimiento/presencia (p. ej. Aqara P1 RTCGQ14LM) | [`crying_baby.yaml`](crying_baby.yaml) | [![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FFranz-89%2Fcasa-sordos%2Fblob%2Fmain%2Fblueprints%2Fcrying_baby.yaml) |
 
 ---
 
-## 🎯 Código de Colores (Guía Rápida)
+## 🎯 Código de colores Casa Sordos
 
-| Color | Significado | Patrón |
-|-------|-------------|--------|
-| 🟢 **Verde** | Electrodoméstico terminado | Fijo 5 minutos |
-| ⚪ **Blanco cálido** | Timbre | Parpadeo 30 segundos |
-| ⚪ **Blanco frío** | Telefonillo | Parpadeo 30 segundos |
-| 🔴 **Rojo** | Puerta abierta mucho tiempo | Parpadeo 30 segundos |
-| 🔵 **Azul** | Fuga de agua | Parpadeo 30 segundos |
+Todos los colores, brillos y duraciones vienen preconfigurados según la guía de **[casasordo.es](https://casasordo.es)**, pero puedes ajustarlos desde los desplegables de cada automatización:
 
----
-
-## 📦 Requisitos Previos
-
-### Hardware necesario:
-1. **Home Assistant Green** (o cualquier instalación de Home Assistant)
-2. **Luces inteligentes** compatibles con Home Assistant (Philips Hue, IKEA, etc.)
-3. **Sensores** según los blueprints que quieras usar:
-   - Sensor de potencia (enchufe inteligente) para lavadora/lavavajillas
-   - Sensor de puerta/ventana para puerta abierta
-   - Sensor de fuga de agua
-   - Sensor de timbre
-   - Sensor de telefonillo
-
-### Software necesario:
-- Home Assistant instalado y funcionando
-- Aplicación móvil de Home Assistant en tu teléfono
+| Color | Significado | Comportamiento por defecto |
+|-------|-------------|----------------------------|
+| 🔴 **Rojo** `[255, 0, 0]` | Puerta o ventana abierta | Parpadeo 30 s tras 5 min abierta; se repite cada 5 min hasta cerrar |
+| 🔵 **Azul** `[0, 80, 255]` | Fuga de agua | Parpadeo 30 s en bloques cada 2 min hasta que se seca (aviso crítico activado) |
+| 🟡 **Amarillo** `[255, 190, 0]` | Timbre | Parpadeo 30 s inmediato |
+| ⚪ **Blanco frío** `6500 K` | Telefonillo | Parpadeo 30 s inmediato (se distingue claramente del timbre amarillo) |
+| 🟢 **Verde** `[0, 255, 0]` | Lavadora / Lavavajillas terminado | Luz fija 5 min al finalizar el ciclo |
+| 🟣 **Violeta** `[150, 0, 255]` | Bebé (movimiento en la cuna) | Parpadeo 30 s al 100 % de día (09:00–20:00) y 60 s al 60 % de noche (20:00–09:00) |
 
 ---
 
-## 🚀 Instalación
+## 📦 Requisitos previos
 
-### Paso 1: Importar Blueprints
+1. **Home Assistant 2024.10.0 o superior.**
+2. **Coordinador Zigbee con ZHA:** compatible con **SLZB-06P10U** o cualquier otro coordinador Zigbee configurado con **ZHA** (o sensores compatibles en Home Assistant).
+3. **Bombillas inteligentes RGB:** compatibles con Home Assistant (se recomiendan bombillas **RGB + blanco regulable / RGB+CCT** para reproducir tanto los colores como los 6500 K del telefonillo).
+4. **App oficial de Home Assistant en el móvil** (`mobile_app`): necesaria si quieres recibir notificaciones (con soporte para avisos de alta prioridad o críticos que saltan el modo silencio / No molestar).
 
-Hay dos formas de importar los blueprints:
-
-#### Opción A: Importación Manual (Recomendada)
-1. Abre Home Assistant
-2. Ve a **Configuración** → **Automatizaciones y Escenas** → **Blueprints**
-3. Haz clic en **"Importar Blueprint"** (botón azul abajo a la derecha)
-4. En "URL del Blueprint", pega la ruta del archivo o sube el archivo `.yaml`
-5. Repite para cada uno de los 6 blueprints
-
-#### Opción B: Copia Directa
-1. Accede a tu Home Assistant por SSH o File Editor
-2. Navega a la carpeta: `/config/blueprints/automation/`
-3. Crea una carpeta llamada `alertas_visuales`
-4. Copia todos los archivos `.yaml` en esa carpeta
-5. Reinicia Home Assistant
-
-### Paso 2: Crear Automatizaciones
-
-Para cada blueprint que quieras usar:
-
-1. Ve a **Configuración** → **Automatizaciones y Escenas**
-2. Haz clic en **"Crear Automatización"**
-3. Selecciona **"Usar Blueprint"**
-4. Elige el blueprint que quieres configurar (ej: "Timbre")
-5. Completa los 3 campos requeridos:
-
-   **Campo 1: Sensor**
-   - Selecciona el sensor correspondiente (ej: sensor del timbre)
-   
-   **Campo 2: Luces afectadas**
-   - Selecciona las luces que quieres que se activen
-   - Puedes elegir una o múltiples luces
-   - Recomendación: usa luces en zonas comunes donde las veas frecuentemente
-   
-   **Campo 3: Notificación al móvil**
-   - Selecciona `notify.mobile_app_tu_telefono`
-   - Si no aparece, instala primero la app de Home Assistant en tu móvil
-
-6. Haz clic en **"Guardar"**
-7. Dale un nombre descriptivo (ej: "Alerta Visual - Timbre")
-
-### Paso 3: Probar las Automatizaciones
-
-Para cada automatización creada:
-
-1. Ve a **Configuración** → **Automatizaciones y Escenas**
-2. Encuentra tu automatización
-3. Haz clic en los **tres puntos** (⋮) → **"Ejecutar"**
-4. Verifica que:
-   - Las luces se encienden con el color correcto
-   - Recibes la notificación en el móvil
-   - Las luces se apagan después del tiempo indicado
+Más información sobre el proyecto, guías paso a paso y dispositivos recomendados en **[casasordo.es](https://casasordo.es)**.
 
 ---
 
-## ⚙️ Configuración Avanzada (Opcional)
+## 🚀 Cómo configurarlos en 3 pasos
 
-### Ajustar Umbrales de Potencia
+Cada blueprint está organizado en tres secciones claras:
 
-Si los electrodomésticos no se detectan correctamente, puedes ajustar los valores:
-
-**Para Lavavajillas:**
-```yaml
-# En dishwasher.yaml, líneas 27-28
-above: 25  # Cambiar si tu lavavajillas usa más/menos potencia
-for:
-  seconds: 30
-```
-
-**Para Lavadora:**
-```yaml
-# En washing_machine.yaml, líneas 27-28
-above: 12  # Cambiar si tu lavadora usa más/menos potencia
-for:
-  seconds: 20
-```
-
-### Cambiar Duración de Alertas
-
-Para modificar cuánto tiempo parpadean las luces:
-
-```yaml
-# En cualquier blueprint con parpadeo
-- repeat:
-    count: 30  # Cambiar este número (30 = 30 segundos)
-```
-
-### Cambiar Colores
-
-Si quieres personalizar los colores:
-
-```yaml
-# Para RGB (rojo, verde, azul):
-rgb_color: [255, 0, 0]  # Rojo
-rgb_color: [0, 255, 0]  # Verde
-rgb_color: [0, 80, 255] # Azul
-
-# Para temperatura de color:
-kelvin: 2700  # Blanco cálido
-kelvin: 6500  # Blanco frío
-```
+1. **Sensor:** elige el sensor o dispositivo que dispara la alerta y sus tiempos.
+2. **Luces:** elige en **Luces de aviso** una o varias bombillas (y ajusta color, brillo o duración si lo necesitas).
+3. **Avisos al móvil** *(sección plegada por defecto)*: selecciona los móviles que recibirán el aviso, activa **Aviso crítico** si quieres que salte el modo silencio/No molestar y personaliza el texto si lo deseas.
 
 ---
 
-## 🔧 Solución de Problemas
+## 💡 Cómo se restauran las luces después de cada aviso
 
-### Las luces no se encienden
-- ✅ Verifica que las luces están encendidas y conectadas
-- ✅ Comprueba que has seleccionado las luces correctas en el blueprint
-- ✅ Prueba manualmente encendiendo las luces desde Home Assistant
+Antes de cambiar el color o hacer parpadear tus bombillas, cada blueprint guarda automáticamente una **instantánea temporal** (`scene.create`) del estado de todas las luces seleccionadas:
 
-### No recibo notificaciones
-- ✅ Instala la app de Home Assistant en tu móvil
-- ✅ Activa las notificaciones en los ajustes del teléfono
-- ✅ Verifica que has seleccionado el servicio correcto (`notify.mobile_app_...`)
-
-### La lavadora/lavavajillas no se detecta
-- ✅ Revisa que el sensor de potencia funciona correctamente
-- ✅ Observa el consumo real del electrodoméstico en Home Assistant
-- ✅ Ajusta los umbrales de potencia si es necesario
-
-### Las alertas se activan demasiado pronto/tarde
-- ✅ Revisa los tiempos de espera en cada blueprint
-- ✅ Ajusta los valores según tu caso particular
-
-### Las luces quedan encendidas
-- ✅ Esto es normal: después de la alerta, las luces se encienden brevemente (1 segundo) antes de apagarse
-- ✅ Es para confirmar que la automatización ha terminado correctamente
+- Si una luz estaba **apagada**, al terminar el aviso vuelve a quedar **apagada**.
+- Si una luz estaba **encendida**, al terminar el aviso recupera exactamente el **color y el brillo** que tenía antes.
 
 ---
 
-## 📝 Notas Técnicas
+## ⚙️ Consejos de ajuste (sin tocar código)
 
-### Timeouts
-Los electrodomésticos tienen timeouts de seguridad:
-- **Lavavajillas:** 8 horas máximo
-- **Lavadora:** 6 horas máximo
-- Si no terminan en ese tiempo, la automatización se cancela silenciosamente
+### Lavadora y lavavajillas
+1. Pon un ciclo normal y abre en Home Assistant el **historial del sensor de potencia (W)** del enchufe inteligente.
+2. Fíjate en dos datos de la gráfica:
+   - **Consumo en reposo vs en marcha:** ajusta **Potencia de inicio (W)** por encima del consumo en reposo (por defecto `12 W` / `20 s` en lavadora y `25 W` / `30 s` en lavavajillas).
+   - **Pausas durante el lavado o secado:** ajusta **Potencia de fin (W)** y **Tiempo de fin (minutos)** para cubrir esas pausas sin falsos avisos (por defecto `< 4 W` durante `4 min` en lavadora y `< 6 W` durante `12 min` en lavavajillas).
+3. El **Tiempo máximo del ciclo** (por defecto `6 h` en lavadora y `5 h` en lavavajillas) evita que la espera quede colgada indefinidamente si ocurre un corte.
 
-### Reset de Luces
-Al final de cada alerta, las luces:
-1. Se encienden brevemente en blanco cálido (2700K)
-2. Se apagan después de 1 segundo
-3. Esto confirma que la automatización ha terminado
+### Timbre (Aqara WXKG11LM en ZHA)
+- En ZHA, el botón Aqara WXKG11LM **no crea una entidad** que cambie de estado al pulsar: las pulsaciones llegan únicamente como eventos `zha_event`.
+- Selecciona el dispositivo en el campo **Botón Zigbee (ZHA, opcional)**; el blueprint reacciona a cualquier pulsación (simple, doble, larga…) e ignora los eventos de soltar (`release`).
+- Si usas otro timbre que sí tenga entidad (`binary_sensor`, `event`, `button` o `input_button`), selecciónala en **Entidades del timbre (opcional)**.
 
----
+### Telefonillo (Aqara DJT11LM en ZHA)
+- Pega el sensor en la parte del auricular que más vibre al sonar el telefonillo.
+- En ZHA, la entidad `binary_sensor` del Aqara DJT11LM puede resultar inestable, por lo que se recomienda seleccionarlo en **Sensor de vibración Zigbee (ZHA, opcional)**.
+- Por defecto responde al comando `vibration` (puedes añadir `tilt` o `drop`, o vaciar la lista para aceptar cualquier comando de movimiento). Puedes ajustar la sensibilidad desde la configuración del dispositivo en ZHA. Ten en cuenta que el sensor tiene una pausa interna de unos 60 segundos entre detecciones continuas de vibración.
 
-## 📄 Licencia
-
-Este proyecto es de código abierto. Siéntete libre de modificar y compartir los blueprints según tus necesidades.
-
----
-
-## ✨ Créditos
-
-Blueprints diseñados para facilitar la vida de personas sordas mediante alertas visuales claras y efectivas en Home Assistant.
-
-**Versión:** 1.0  
-**Última actualización:** Enero 2026  
-**Compatible con:** Home Assistant 2024.1 y superior
+### Bebé (movimiento en la cuna)
+- Este blueprint detecta **movimiento** cerca de la cuna con un sensor PIR/presencia (no detecta llanto ni sonido).
+- Muchos sensores PIR Zigbee (incluido el Aqara P1 en ZHA) reportan de forma instantánea y no siempre permiten cambiar su intervalo de detección en ZHA; por eso el parámetro **Segundos en movimiento antes de avisar** viene en `0` por defecto.
+- Usa **No repetir durante (minutos)** (por defecto `2`) para evitar que las luces parpadeen sin parar si el bebé se mueve de forma continua.
 
 ---
 
-**¡Disfruta de tu hogar inteligente más accesible! 🏠✨**
+## 🔧 Solución de problemas
+
+### Las notificaciones no llegan al móvil
+- Comprueba que tienes instalada la app oficial de **Home Assistant** y la sesión iniciada en el móvil.
+- El blueprint calcula la acción de envío a partir del nombre del dispositivo (`notify.mobile_app_<nombre>`). Si renombraste el móvil en Home Assistant después de vincularlo, puede que el nombre de la acción no coincida: revisa el nombre del dispositivo en **Ajustes → Dispositivos y servicios → Mobile App** o prueba el servicio `notify.mobile_app_...` en **Herramientas para desarrolladores → Acciones**.
+- Si activaste **Aviso crítico** en iOS, asegúrate de haber concedido el permiso de *Notificaciones críticas* a la app de Home Assistant en los ajustes de iOS. En Android, revisa que el canal `alarm_stream` / `casa_sordos_avisos` tenga permisos de notificación y vibración.
+
+### Una luz no parpadea o no vuelve a su estado anterior
+- Verifica en **Herramientas para desarrolladores → Estados** que todas las bombillas seleccionadas están disponibles (`on` u `off`, no `unavailable`).
+- Las bombillas que solo tienen blanco fijo (sin color ni temperatura de color) no pueden mostrar colores; si el fallo ocurre solo en una bombilla, el blueprint seguirá ejecutándose con las demás gracias a la tolerancia a errores.
+
+### El timbre o el telefonillo no disparan la automatización
+- Ve a **Herramientas para desarrolladores → Eventos**, escribe `zha_event` y pulsa **Empezar a escuchar**. Pulsa el botón o golpea suavemente el telefonillo para confirmar que el evento llega y qué `command` emite.
+- Si es un Aqara DJT11LM y emite otro comando distinto a `vibration`, añádelo en **Comandos que activan el aviso** o deja ese campo vacío.
+
+---
+
+## 🌐 Más información
+
+Guías completas de instalación, sensores recomendados y ayuda para personas sordas en **[casasordo.es](https://casasordo.es)**.
