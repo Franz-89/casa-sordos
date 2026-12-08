@@ -135,7 +135,7 @@ el mismo resultado.
 2. La antena Zigbee
    - SMLIGHT SLZB-06P10U — la antena que habla con bombillas y sensores. Se conecta al router con cable de red y
      se alimenta por USB-C (desde el propio Home Assistant Green) o por PoE. Con antena externa: más alcance que un
-     pincho USB. (https://smlight.tech/es/slzb06p10 ; tiendas: https://smlight.tech/distributors)
+     pincho USB. (https://amzn.eu/d/0iA2Jmzz ; ficha oficial: https://smlight.tech/es/slzb06p10)
      En algunas tiendas aparece como "SLZB-06P10".
 3. Bombillas de colores (muy importante)
    - Deben ser RGB (de colores). No compres bombillas solo blancas: los colores son el lenguaje.
