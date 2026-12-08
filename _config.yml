@@ -1,0 +1,1 @@
+exclude: [docs, shots, .taste-skill, video, "Casa sordos.txt", node_modules, README.md]
