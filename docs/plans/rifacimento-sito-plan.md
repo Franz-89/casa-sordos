@@ -24,17 +24,19 @@
 
 - [x] Deal del design con la skill taste (tipo, palette, font, hero, momenti)
 - [x] Home page (prima versione)
-- [ ] Immagini nuove (stanze illuminate con i colori degli avvisi, dispositivi) al posto delle foto Wikimedia
+- [x] Immagini nuove (stanze illuminate con i colori degli avvisi, dispositivi) al posto delle foto Wikimedia
 - [x] Pagine guida (capitoli 1-5, copie di sicurezza, Nabu Casa, colori)
-- [ ] Video Remotion senza audio, solo testo (intro + 5 passi, storyboard in `docs/videos-storyboard.md`)
-- [ ] Inserimento di immagini nuove e video nel sito
-- [ ] Controlli della skill (copy-lint, consistency, check, perf) e gate
+- [x] Video Remotion senza audio, solo testo (intro + 5 passi, storyboard in `docs/videos-storyboard.md`)
+- [x] Inserimento di immagini nuove e video nel sito
+- [x] Controlli della skill (copy-lint, consistency, check, perf) e gate
 
 ## 4. Consegna
 
-- [ ] Branch `redesign-taste` e commit del sito
-- [ ] Blueprint in `blueprints/` con la loro storia git (subtree) e le modifiche
-- [ ] Rinomina del repo in `casa-sordos` e push
-- [ ] Pull request verso `main`
-- [ ] README del vecchio repo con avviso (l'utente lo archivia)
+- [x] Branch `redesign-taste` e commit del sito
+- [x] Blueprint in `blueprints/` con la loro storia git (subtree) e le modifiche
+- [x] Rinomina del repo in `casa-sordos` e push
+- [x] Pull request verso `main`
+- [x] README del vecchio repo con avviso e blueprint corretti (PR Franz-89/ha-blueprints-casa-sordos#1)
+- [ ] Merge delle due PR e archiviazione del vecchio repo (utente)
+- [ ] Prova dei blueprint su un Home Assistant reale (utente)
 - [ ] Verifica della pubblicazione su GitHub Pages dopo il merge
