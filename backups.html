@@ -1,252 +1,153 @@
-<!DOCTYPE html>
-<html lang="es">
-
+<!doctype html>
+<html lang="es" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Copias de Seguridad | Guía Casa Accesible</title>
-    
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copias de seguridad de Home Assistant con una memoria USB | Casa Sordos</title>
+<meta name="description" content="Guarda una copia de tu casa en una memoria USB, guarda la clave de cifrado y aprende a recuperarlo todo en un aparato nuevo.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Copias de seguridad de Home Assistant con una memoria USB">
+<meta property="og:description" content="Guarda una copia de tu casa en una memoria USB, guarda la clave de cifrado y aprende a recuperarlo todo en un aparato nuevo.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#f7f9fa">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
+  --p-accent: #0d7480; --p-accent-ink: #ffffff; --p-action: #0d7480; --p-action-ink: #ffffff;
+  --p-inv-bg: #1f3038; --p-inv-surface: #2c3c44; --p-inv-ink: #f7f9fa; --p-inv-muted: #9ea7ab;
+  --p-inv-accent: #f7f9fa; --p-inv-accent-ink: #1f3038; --p-inv-action: #f7f9fa; --p-inv-action-ink: #1f3038;
+  --font-display: "Figtree", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/guide.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 </head>
-
-<body>
-
-    <div class="container">
-        <nav class="main-nav">
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="chapter1.html">1. Principios</a></li>
-                <li><a href="chapter2.html">2. Compras</a></li>
-                <li><a href="chapter3.html">3. Cerebro</a></li>
-                <li><a href="chapter4.html">4. Sensores</a></li>
-                <li><a href="chapter5.html">5. Automatizar</a></li>
-                <li><a href="backups.html" class="active">💾 Backups</a></li>
-                <li><a href="nabu.html">☁️ NabuCasa</a></li>
-                <li><a href="colors.html">🎨 Colores</a></li>
-            </ul>
-        </nav>
-
-        <main>
-            <header>
-                <h1>Copias de Seguridad</h1>
-                <p class="subtitle">Protege tu casa ante fallos</p>
-            </header>
-
-            <section>
-                <h2>💾 ¿Para qué sirve la copia de seguridad?</h2>
-                <p>Sirve para no tener que configurar todo desde cero si ocurre algo de esto:</p>
-                <ul>
-                    <li>Home Assistant Green se estropea.</li>
-                    <li>Lo sustituyes por otro dispositivo.</li>
-                    <li>Cambias algún componente importante.</li>
-                </ul>
-
-                <div class="info">
-                    <strong>Recomendación principal:</strong> Para mantener el sistema simple, fiable y sin depender de
-                    internet, recomendamos usar una <strong>tarjeta microSD local</strong>.
-                </div>
-
-                <p>También explicamos la opción de Google Drive, pensada para quienes tienen internet y quieren una
-                    copia adicional en la nube. Ambas opciones son compatibles.</p>
-            </section>
-
-            <section>
-                <h2>🅰️ Opción A: MicroSD Local (Recomendado)</h2>
-
-                <h3>✅ Qué microSD comprar</h3>
-                <p><strong>Recomendación segura:</strong> <a href="https://amzn.eu/d/bM702ZF" target="_blank">Sandisk Extreme U3 64Gb</a></p>
-                <p>Es más duradera, tiene menor riesgo de corrupción y es ideal para dispositivos siempre encendidos.</p>
-
-                <div class="wizard-container">
-                
-                    <div class="wizard-viewport">
-                        <!-- Step 1: Insert microSD -->
-                        <div class="wizard-step active">
-                            <h2>Insertar la microSD</h2>
-                            <ol>
-                                <li>Apaga Home Assistant correctamente:
-                                    <strong>⚙️ Ajustes → Sistema → Apagar</strong>.
-                                </li>
-                                <li>Inserta la <strong>tarjeta microSD</strong> en la ranura del Home Assistant Green.</li>
-                                <li>Vuelve a conectar el cable de alimentación.</li>
-                                <li>Espera <strong>2–3 minutos</strong> hasta que arranque.</li>
-                            </ol>
-                            <div class="danger">⚠️ Nunca insertes o retires la microSD con el sistema encendido.</div>
-                        </div>
-                    
-                        <!-- Step 2: Prepare microSD -->
-                        <div class="wizard-step">
-                            <h2>Preparar la microSD (solo la primera vez)</h2>
-                            <ol>
-                                <li>Entra en <strong>⚙️ Ajustes → Sistema → Almacenamiento</strong>.</li>
-                                <li>Busca <strong>“Almacenamiento externo (microSD)”</strong>.</li>
-                                <li>Si aparece como <em>no preparada</em>, pulsa
-                                    <strong>Formatear / Montar</strong> y acepta.
-                                </li>
-                            </ol>
-                            <div class="warning">⚠️ Se borrará cualquier contenido previo de la tarjeta.</div>
-                        </div>
-                    
-                        <!-- Step 3: Automatic backups -->
-                        <div class="wizard-step">
-                            <h2>Activar copias de seguridad automáticas</h2>
-                            <ol>
-                                <li>Ve a <strong>⚙️ Ajustes → Sistema → Copias de seguridad</strong>.</li>
-                                <li>Pulsa <strong>Configuración</strong> y activa:
-                                    <ul>
-                                        <li>Copias automáticas</li>
-                                        <li>Frecuencia: <strong>Diaria</strong></li>
-                                        <li>Tipo: <strong>Copia completa</strong></li>
-                                        <li>Mantener: <strong>7 copias</strong></li>
-                                    </ul>
-                                </li>
-                                <li>Crea una copia manual de prueba:
-                                    <strong>➕ Crear copia de seguridad → Copia completa</strong>.
-                                </li>
-                            </ol>
-                            <div class="success">✅ Si termina sin errores, las copias están funcionando correctamente.</div>
-                        </div>
-                    </div>
-                
-                    <!-- Controls -->
-                    <div class="wizard-controls">
-                        <button id="prevBtn" class="btn btn-secondary">← Anterior</button>
-                        <span id="stepIndicator" style="align-self: center; color: #7f8c8d;">Paso 1</span>
-                        <button id="nextBtn" class="btn">Siguiente →</button>
-                    </div>
-                
-                </div>
-                
-
-                <h3>🔄 Restaurar Home Assistant desde la microSD</h3>
-                <p>Si tienes un dispositivo nuevo o averiado:</p>
-                <ol>
-                    <li>Inserta la microSD antes de encender.</li>
-                    <li>Inicia Home Assistant.</li>
-                    <li>En el asistente inicial, elige: <strong>Restaurar desde copia de seguridad</strong>.</li>
-                    <li>Origen: almacenamiento local.</li>
-                    <li>Elige el backup más reciente.</li>
-                </ol>
-            </section>
-
-            <section>
-                <h2>🅱️ Opción B: Google Drive (Opcional)</h2>
-                <p>Requiere conexión a internet.</p>
-
-                <div class="wizard-container">
-                
-                    <div class="wizard-viewport">
-                        <!-- Step 1: Requirements -->
-                        <div class="wizard-step active">
-                            <h2>Comprobar requisitos</h2>
-                            <ol>
-                                <li>En Home Assistant entra en <strong>⚙️ Ajustes → Complementos</strong>.</li>
-                                <li>Si ves <strong>“Tienda de complementos”</strong>, puedes continuar.</li>
-                            </ol>
-                            <div class="info">👉 Si no ves la tienda, tu instalación no es Home Assistant OS.</div>
-                        </div>
-                    
-                        <!-- Step 2: Install addon -->
-                        <div class="wizard-step">
-                            <h2>Instalar el complemento</h2>
-                    
-                            <ol>
-                                <li>Entra en <strong>Tienda de complementos</strong>.</li>
-                                <li>Busca <strong>Google Drive Backup</strong>.</li>
-                                <li>Pulsa <strong>Instalar</strong>.</li>
-                            </ol>
-
-                            <div class="info">
-                                👉 Si no encuentras <strong>Google Drive Backup</strong> en la tienda, añade primero el repositorio:
-                            
-                                <ol>
-                                    <li>Entra en <strong>Tienda de complementos</strong> y pulsa los tres puntos (⋮).</li>
-                                    <li>Elige <strong>Añadir repositorio</strong>.</li>
-                                    <li>Introduce <strong>https://github.com/sabeechen/hassio-google-drive-backup</strong>.</li>
-                                    <li>Vuelve a la tienda y busca de nuevo el complemento.</li>
-                                </ol>
-                            </div>
-                        </div>
-                    
-                        <!-- Step 3: Basic configuration -->
-                        <div class="wizard-step">
-                            <h2>Configuración básica</h2>
-                            <ol>
-                                <li>Entra en el complemento recién instalado.</li>
-                                <li>Activa:
-                                    <ul>
-                                        <li><strong>Iniciar al arrancar</strong></li>
-                                        <li><strong>Watchdog</strong></li>
-                                    </ul>
-                                </li>
-                                <li>Pulsa <strong>Iniciar</strong>.</li>
-                            </ol>
-                        </div>
-                    
-                        <!-- Step 4: Google account -->
-                        <div class="wizard-step">
-                            <h2>Conectar tu cuenta de Google</h2>
-                            <ol>
-                                <li>Dentro del complemento, pulsa <strong>Web UI</strong>.</li>
-                                <li>Inicia sesión con tu <strong>cuenta de Google</strong>.</li>
-                                <li>Acepta los permisos solicitados.</li>
-                            </ol>
-                            <div class="info">👉 Las copias se guardan en una carpeta privada de tu Google Drive.</div>
-                        </div>
-                    
-                        <!-- Step 5: Configure & test -->
-                        <div class="wizard-step">
-                            <h2>Configurar y probar</h2>
-                            <ol>
-                                <li>Configura:
-                                    <ul>
-                                        <li>Frecuencia: <strong>Diaria</strong></li>
-                                        <li>Tipo: <strong>Copia completa</strong></li>
-                                    </ul>
-                                </li>
-                                <li>Pulsa <strong>Guardar</strong>.</li>
-                                <li>Crea una copia manual desde Home Assistant.</li>
-                                <li>Verifica que aparece como <strong>“Uploaded”</strong> en el complemento.</li>
-                                <li>Comprueba que la copia está en tu <strong>Google Drive</strong>.</li>
-                            </ol>
-                            <div class="success">✅ Copias en la nube funcionando correctamente.</div>
-                        </div>
-                    </div>
-                
-                    <!-- Controls -->
-                    <div class="wizard-controls">
-                        <button id="prevBtn" class="btn btn-secondary">← Anterior</button>
-                        <span id="stepIndicator" style="align-self: center; color: #7f8c8d;">Paso 1</span>
-                        <button id="nextBtn" class="btn">Siguiente →</button>
-                    </div>
-                
-                </div>
-                
-
-                <h3>🔄 Restaurar desde Google Drive</h3>
-                <p>Si Google Drive no aparece en el asistente inicial (algo habitual):</p>
-                <ol>
-                    <li>Realiza una instalación mínima (crea usuario temporal).</li>
-                    <li>Instala el complemento Google Drive Backup de nuevo.</li>
-                    <li>Descarga el backup desde el complemento.</li>
-                    <li>Ve a <strong>Ajustes → Sistema → Copias de seguridad</strong>.</li>
-                    <li>Sube el archivo descargado y dale a <strong>Restaurar</strong> (Completa).</li>
-                </ol>
-            </section>
-
-            <div style="text-align: center; margin: 3rem 0;">
-                <p>¿Quieres controlar la casa desde fuera? (Opcional)</p>
-                <a href="nabu.html" class="btn">☁️ Nabu Casa →</a>
+<body class="guide">
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Casa Sordos</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="index.html#guia" aria-current="page">Guía <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Los 5 pasos</p>
+              <a href="chapter1.html">1. Principios<span>Las luces como lenguaje</span></a>
+              <a href="chapter2.html">2. Compras<span>Qué comprar y cuánto cuesta</span></a>
+              <a href="chapter3.html">3. Instalación<span>El cerebro y la antena</span></a>
+              <a href="chapter4.html">4. Sensores<span>Bombillas y sensores</span></a>
+              <a href="chapter5.html">5. Avisos<span>Los 7 avisos con un clic</span></a>
             </div>
-        </main>
-
-        <footer style="margin-top: 4rem; text-align: center; color: #95a5a6; font-size: 0.9rem;">
-            <p>Proyecto de vivienda accesible – España <script>document.write(new Date().getFullYear());</script></p>
-        </footer>
+            <div class="menu-col span-3">
+              <p class="t-label">Extras</p>
+              <a href="backups.html">Copias de seguridad<span>Para no empezar de cero</span></a>
+              <a href="nabu.html">Acceso desde fuera<span>Opcional y de pago</span></a>
+              <a href="colors.html">Código de colores<span>Para imprimir</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="index.html#avisos">Avisos</a></div>
+      <div class="nav__item"><a class="nav__link" href="colors.html">Colores</a></div>
+      <div class="nav__item"><a class="nav__link" href="https://github.com/Franz-89/casa-sordos/tree/main/blueprints" rel="noopener">Blueprints</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="chapter1.html">Empezar la guía</a>
     </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-    <script src="app.js"></script>
+<main id="top">
+  <div class="guide-head">
+    <div class="wrap">
+      <p class="t-label guide-head__eyebrow">Extra</p>
+      <h1>Copias de seguridad de Home Assistant</h1>
+      <p class="guide-head__lead">Para no empezar de cero si el cerebro se estropea.</p>
+      <ul class="guide-meta"><li class="pill">Se prepara una vez, en 10 minutos</li></ul>
+    </div>
+  </div>
+  <div class="wrap guide-layout">
+    <aside class="toc" aria-label="Navegación de la guía">
+  <nav aria-label="Pasos de la guía">
+    <p class="toc__title">Los 5 pasos</p>
+    <ol class="toc__list toc__steps"><li><a href="chapter1.html">1. Principios</a></li><li><a href="chapter2.html">2. Compras</a></li><li><a href="chapter3.html">3. Instalación</a></li><li><a href="chapter4.html">4. Sensores</a></li><li><a href="chapter5.html">5. Avisos</a></li></ol>
+    <p class="toc__title">Extras</p>
+    <ul class="toc__list toc__extras"><li><a href="backups.html" aria-current="page">Copias de seguridad</a></li><li><a href="nabu.html">Acceso desde fuera</a></li><li><a href="colors.html">Código de colores</a></li></ul>
+  </nav>
+  <nav class="toc__page toc__page--desk" aria-label="En esta página">
+    <p class="toc__title">En esta página</p>
+    <ul class="toc__list toc__anchors"><li><a href="#para-que">Para qué sirve la copia de seguridad</a></li><li><a href="#usb">Opción A: memoria USB (recomendada, sin internet)</a></li><li><a href="#clave">Muy importante: la clave de cifrado</a></li><li><a href="#nube">Opción B: en la nube (opcional, con internet)</a></li><li><a href="#recuperar">Recuperar la casa en un aparato nuevo</a></li></ul>
+  </nav>
+  <details class="toc__page toc__page--mob">
+    <summary>En esta página</summary>
+    <ul class="toc__list toc__anchors"><li><a href="#para-que">Para qué sirve la copia de seguridad</a></li><li><a href="#usb">Opción A: memoria USB (recomendada, sin internet)</a></li><li><a href="#clave">Muy importante: la clave de cifrado</a></li><li><a href="#nube">Opción B: en la nube (opcional, con internet)</a></li><li><a href="#recuperar">Recuperar la casa en un aparato nuevo</a></li></ul>
+  </details>
+</aside>
+    <article class="prose">
+      <section class="g-sec" id="para-que" aria-labelledby="para-que-h"><h2 id="para-que-h">Para qué sirve la copia de seguridad</h2><p>Si el Home Assistant Green se estropea, o lo cambias por otro, recuperas todo (sensores, luces y avisos) en unos minutos en lugar de configurarlo desde cero.</p><p>Home Assistant ya hace copias automáticas, pero las guarda dentro del propio aparato: si el aparato se rompe, se pierden con él. Por eso hay que guardar una copia fuera.</p></section>
+      <section class="g-sec" id="usb" aria-labelledby="usb-h"><h2 id="usb-h">Opción A: memoria USB (recomendada, sin internet)</h2><p><strong>Compra:</strong> una memoria USB pequeña de 32 o 64 GB (unos 10 €).</p><ol class="steps"><li><div>Conecta la memoria USB a tu ordenador y comprueba que está formateada (FAT32 o exFAT, como vienen de fábrica). Home Assistant no la formatea.</div></li><li><div>Conéctala a un puerto USB libre del Home Assistant Green.</div></li><li><div>Ve a <span class="path">Ajustes → Sistema → Almacenamiento → Añadir almacenamiento</span>.</div></li><li><div>Tipo: <strong>disco local</strong>. Elige la memoria. Uso: <strong>copias de seguridad</strong>. Pulsa <strong>Conectar</strong>.</div></li><li><div>Ve a <span class="path">Ajustes → Sistema → Copias de seguridad → Copia automática → Configurar</span>.</div></li><li><div>Elige la configuración recomendada (una copia al día, guarda las 3 últimas) y, en Ubicaciones, activa la memoria USB.</div></li><li><div>Pulsa <strong>“Crear copia de seguridad”</strong> una vez para probar. Si termina sin errores, ya funciona.</div></li></ol></section>
+      <section class="g-sec" id="clave" aria-labelledby="clave-h"><h2 id="clave-h">Muy importante: la clave de cifrado</h2><aside class="callout callout--warn"><span class="callout__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 2.6 19.5h18.8z"/><path d="M12 10v4.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span><div><p class="callout__title">Sin la clave no hay copia</p><p>Las copias van cifradas. Sin su clave no se pueden recuperar.</p></div></aside><ol class="steps"><li><div>En <span class="path">Ajustes → Sistema → Copias de seguridad</span>, busca <strong>“Clave de cifrado”</strong>.</div></li><li><div>Pulsa <strong>“Descargar kit de emergencia”</strong>.</div></li><li><div>Imprímelo o guárdalo en un sitio seguro, fuera del Home Assistant (junto a tu usuario y contraseña).</div></li></ol></section>
+      <section class="g-sec" id="nube" aria-labelledby="nube-h"><h2 id="nube-h">Opción B: en la nube (opcional, con internet)</h2><ul class="list"><li><strong>Home Assistant Link</strong> (de pago, ver “Acceso desde fuera”): la forma más fácil; guarda una copia fuera de casa automáticamente.</li><li><strong>Google Drive</strong> (gratis): Home Assistant tiene una integración oficial, pero pide crear credenciales en Google Cloud; solo para quien se maneje con ordenadores. <a class="link" href="https://www.home-assistant.io/integrations/google_drive" target="_blank" rel="noopener">Ver la guía oficial<span class="sr-only"> de Google Drive en Home Assistant (se abre en una pestaña nueva)</span></a></li></ul><p>Puedes usar la memoria USB y la nube a la vez.</p><p class="link-row"><a class="link" href="nabu.html">Ver el acceso desde fuera</a></p></section>
+      <section class="g-sec" id="recuperar" aria-labelledby="recuperar-h"><h2 id="recuperar-h">Recuperar la casa en un aparato nuevo</h2><ol class="steps"><li><div>Copia el archivo de la copia más reciente de la memoria USB a tu ordenador.</div></li><li><div>Conecta el Home Assistant Green nuevo (<a class="link-inline" href="chapter3.html#paso-1">capítulo 3, pasos 1</a> y <a class="link-inline" href="chapter3.html#paso-2">2</a>) y abre <code class="chip">homeassistant.local:8123</code>.</div></li><li><div>En la pantalla de bienvenida pulsa <strong>“Subir copia de seguridad”</strong> y elige el archivo.</div></li><li><div>Escribe la clave de cifrado del kit de emergencia.</div></li><li><div>Espera a que termine y entra con tu usuario de siempre.</div></li></ol><p>Para recuperar hace falta conexión a internet durante el proceso.</p></section>
+      <nav class="pager" aria-label="Anterior y siguiente">
+  <a class="card pager__prev" href="chapter5.html"><span class="pager__label">← Anterior</span><span class="pager__title">5. Avisos</span></a>
+  <a class="card pager__next" href="nabu.html"><span class="pager__label">Siguiente →</span><span class="pager__title">Acceso desde fuera</span></a>
+</nav>
+    </article>
+  </div>
+</main>
+
+<footer class="footer closing guide-footer" id="contacto" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Empieza hoy por un aviso</h2><p class="t-lead">Sin cuotas mensuales y todo dentro de casa. La casa se adapta a ti, no al revés.</p></div>
+        <a class="btn btn--primary" href="chapter1.html">Empezar la guía</a>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><span class="mark" data-mark="dots" aria-hidden="true"></span>Casa Sordos</a>
+          <p class="footer__lede">Casa Sordos · Proyecto de vivienda accesible · España</p>
+        </div>
+        <div class="span-3 footer__col"><h3>La guía</h3><ul><li><a href="chapter1.html">Principios</a></li><li><a href="chapter2.html">Compras</a></li><li><a href="chapter3.html">Instalación</a></li><li><a href="chapter4.html">Sensores</a></li><li><a href="chapter5.html">Avisos</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Extras</h3><ul><li><a href="backups.html">Copias de seguridad</a></li><li><a href="nabu.html">Acceso desde fuera</a></li><li><a href="colors.html">Código de colores</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Proyecto</h3><ul><li><a href="https://github.com/Franz-89/casa-sordos/tree/main/blueprints" rel="noopener">Blueprints</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Casa Sordos</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
-
 </html>

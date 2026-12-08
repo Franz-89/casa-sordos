@@ -1,0 +1,4 @@
+# Local tooling and outputs
+.taste-skill/
+shots/
+node_modules/

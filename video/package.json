@@ -1,0 +1,29 @@
+{
+  "name": "casasordo-videos",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:intro": "remotion render src/index.ts intro ../assets/video/intro.mp4 --codec=h264 --crf=26 --muted",
+    "render:principios": "remotion render src/index.ts principios ../assets/video/principios.mp4 --codec=h264 --crf=26 --muted",
+    "render:compras": "remotion render src/index.ts compras ../assets/video/compras.mp4 --codec=h264 --crf=26 --muted",
+    "render:instalacion": "remotion render src/index.ts instalacion ../assets/video/instalacion.mp4 --codec=h264 --crf=26 --muted",
+    "render:sensores": "remotion render src/index.ts sensores ../assets/video/sensores.mp4 --codec=h264 --crf=26 --muted",
+    "render:avisos": "remotion render src/index.ts avisos ../assets/video/avisos.mp4 --codec=h264 --crf=26 --muted",
+    "render:all": "npm run render:intro && npm run render:principios && npm run render:compras && npm run render:instalacion && npm run render:sensores && npm run render:avisos",
+    "stills": "node scripts/stills.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2"
+  }
+}
