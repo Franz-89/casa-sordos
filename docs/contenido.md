@@ -20,7 +20,7 @@ Título: Guía para adaptar tu casa si eres sordo o sorda
 Subtítulo: Luces de colores que avisan del timbre, del agua, de la lavadora o del bebé. Paso a paso, sin técnicos
 y sin internet.
 
-Dato clave: unos 470 € para la casa completa (precios aproximados, diciembre 2026) · 7 avisos · funciona sin internet.
+Dato clave: unos 525 € para la casa completa (precios aproximados, diciembre 2026) · 7 avisos · funciona sin internet.
 
 Botón principal: Empezar la guía → chapter1.html
 Botón secundario: Ver el código de colores → colors.html
@@ -150,12 +150,12 @@ el mismo resultado.
 
 ### Presupuesto (ejemplo real, precios aproximados de diciembre 2026)
 - Home Assistant Green — 179 €
-- SMLIGHT SLZB-06P10U — 46 €
+- SMLIGHT SLZB-06P10U — 99 €
 - 2 bombillas Philips Hue de colores — 73 €
 - Router básico (solo si no tienes) — 25 €
 - Sensores: puerta, botón, vibración, agua, 2 enchufes y movimiento — unos 140 €
 - Memoria USB para las copias de seguridad — 10 €
-Total: unos 470 €. Sin cuotas mensuales.
+Total: unos 525 €. Sin cuotas mensuales.
 (Excluye los detectores de humo, que van aparte.)
 
 Navegación: ← Principios · Siguiente: Instalación →
