@@ -40,7 +40,13 @@
 /* "Qué vas a conseguir" on a phone: five rows and a 3:2 photograph fill one screen */
 @media (max-width: 1023px) { .grid.fill > .frame--fill.ben-photo { aspect-ratio: 2 / 1; } }
 /* "Los avisos y sus colores" on a phone: a taller portrait frame fills its two screens */
-@media (max-width: 1023px) { .grid.fill > .frame--fill.av-photo { aspect-ratio: 5 / 8; } }
+@media (max-width: 639px) { .grid.fill > .frame--fill.av-photo { aspect-ratio: 5 / 8; } }
+/* tablet: the stacked list and photo take their own height, so the section grows instead of the photo
+   spilling over the next one; a landscape frame keeps it about one screen tall */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #avisos > .wrap > .grid.fill { flex: none; }
+  .grid.fill > .frame--fill.av-photo { aspect-ratio: 4 / 3; }
+}
 @media (max-width: 359px) { .grid.fill > .frame--fill.ben-photo { aspect-ratio: 5 / 2; } }
 @media (max-width: 359px) { #beneficios { --hm: 2 !important; } }
 /* phone: a clear gap between the last section and the closing call (change of ground) */
