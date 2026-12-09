@@ -41,7 +41,7 @@ const Schema: React.FC<{caps: {start: number}[]}> = ({caps}) => {
 };
 
 const Facts: React.FC = () => {
-  const items = ['Sin internet', 'Sin cuotas mensuales', 'Unos 525 €'];
+  const items = ['Sin internet', 'Sin cuotas mensuales', 'Unos 550 €'];
   return (
     <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 44, paddingBottom: 140}}>
       {items.map((s, i) => (

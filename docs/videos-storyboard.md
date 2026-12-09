@@ -29,7 +29,7 @@ Notas de producción (no se publican):
 4. Imagen lavadero (aviso-verde). Sub: "La lavadora ha terminado." → verde fijo. Sub: "Verde fijo: tarea terminada."
 5. Esquema animado: Sensor → Cerebro → Luces (+ móvil). Subs: "Los sensores notan algo." / "El cerebro decide
    qué hacer." / "Las luces te avisan. Y el móvil, si quieres."
-6. Tres datos que entran uno a uno: "Sin internet" · "Sin cuotas mensuales" · "Unos 525 €". Sub: "Paso a paso,
+6. Tres datos que entran uno a uno: "Sin internet" · "Sin cuotas mensuales" · "Unos 550 €". Sub: "Paso a paso,
    sin técnicos."
 7. Tarjeta final: "casasordo.es — Empieza por el paso 1: Principios".
 
@@ -55,9 +55,9 @@ Notas de producción (no se publican):
 
 1. Título: "Paso 2 · Compras".
 2. Lista que se construye como un ticket, cada línea con su precio y la suma creciendo:
-   Cerebro: Home Assistant Green — 179 € / Antena Zigbee: SLZB-06P10U — 99 € / 2 bombillas de colores — 73 € /
+   Cerebro: Home Assistant Green — 179 € / Antena Zigbee: SLZB-06P10U — 99 € / 2 bombillas de colores — 99 € /
    Sensores — unos 140 € / Memoria USB para copias — 10 € / Router (solo si no tienes) — 25 €.
-   Total: "Unos 525 €". Nota pequeña: "Precios aproximados, diciembre 2026."
+   Total: "Unos 550 €". Nota pequeña: "Precios aproximados, diciembre 2026."
    Subs: "Esto es todo lo que necesitas." / "Sin cuotas mensuales."
 3. Bombillas: una blanca tachada, una de colores con check. Sub: "Las bombillas tienen que ser de colores (RGB)."
 4. Sensores (imagen sensores.jpg con etiquetas que aparecen): puerta · botón (timbre) · vibración (telefonillo) ·
