@@ -10,7 +10,7 @@ import {At, Label, Zoom} from '../lib/shapes';
 const ROWS: {icon: React.ReactNode; label: string; price: string; amount: number}[] = [
   {icon: <Brain size={76} />, label: 'Cerebro: Home Assistant Green', price: '179 €', amount: 179},
   {icon: <Antenna size={76} />, label: 'Antena Zigbee: SLZB-06P10U', price: '99 €', amount: 99},
-  {icon: <Bulb size={76} rainbow />, label: '2 bombillas de colores', price: '73 €', amount: 73},
+  {icon: <Bulb size={76} rainbow />, label: '2 bombillas de colores', price: '99 €', amount: 99},
   {icon: <SensorDoor size={76} />, label: 'Sensores', price: 'unos 140 €', amount: 140},
   {icon: <Usb size={76} />, label: 'Memoria USB para copias', price: '10 €', amount: 10},
   {icon: <Router size={76} />, label: 'Router (solo si no tienes)', price: '25 €', amount: 25},
@@ -35,7 +35,7 @@ const Ticket: React.FC = () => {
         ))}
         <div style={{borderTop: `5px solid ${C.ink}`, marginTop: 8, paddingTop: 6, height: 104, display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 800}}>
           <span style={{fontSize: 46, color: C.muted, fontWeight: 700}}>Total</span>
-          <span style={{fontSize: done ? 88 : 70, color: done ? C.accent : C.ink}}>{done ? 'Unos 525 €' : `${sum} €`}</span>
+          <span style={{fontSize: done ? 88 : 70, color: done ? C.accent : C.ink}}>{done ? 'Unos 550 €' : `${sum} €`}</span>
         </div>
         <div style={{fontSize: 32, color: C.muted, textAlign: 'right', opacity: ap(t, rowT(5) + 1.4), marginTop: 0}}>Precios aproximados, diciembre 2026.</div>
       </div>
